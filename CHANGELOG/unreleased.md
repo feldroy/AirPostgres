@@ -1,4 +1,4 @@
-# AirPostgres 0.2.0: PostgreSQL persistence for AirModel
+# Unreleased
 
 AirPostgres 0.2.0 replaces the original package scaffold with a complete
 asyncpg-backed persistence backend for Air 0.49 and later.
