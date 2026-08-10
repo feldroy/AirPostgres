@@ -34,6 +34,7 @@ requires-python = ">=3.13"
 
 [dependency-groups]
 dev = [
+    "air @ git+https://github.com/feldroy/air.git@2c0db21e76d2c8caf6a6cd6032e47e788f44d977",
     { include-group = "lint" },
     { include-group = "test" },
     { include-group = "typecheck" },
@@ -113,6 +114,3 @@ packages = ["src/airpostgres"]
 [tool.uv]
 package = true
 default-groups = ["dev"]
-
-[tool.uv.sources]
-air = { git = "https://github.com/feldroy/air.git", rev = "86f023bc9f6ec5f60b74422abf8e63bc4cf4e7d8" }
