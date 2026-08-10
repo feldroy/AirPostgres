@@ -1,6 +1,7 @@
 # AirPostgres
 
-PostgreSQL persistence backend for AirModel
+PostgreSQL persistence for `air.AirModel`, including asyncpg pooling, SQL
+generation, transactions, and table creation.
 
 ## Getting started
 
