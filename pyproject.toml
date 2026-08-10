@@ -8,22 +8,29 @@ version = "0.1.0"
 description = "PostgreSQL persistence backend for AirModel"
 readme = "README.md"
 authors = [
-  {name = "Audrey M. Roy Greenfeld", email = "audrey@feldroy.com"}
+    { name = "Audrey M. Roy Greenfeld", email = "audrey@feldroy.com" },
+    { name = "Daniel Roy Greenfeld", email = "daniel@feldroy.com" },
 ]
 maintainers = [
-  {name = "Audrey M. Roy Greenfeld", email = "audrey@feldroy.com"}
+    { name = "Audrey M. Roy Greenfeld", email = "audrey@feldroy.com" },
+    { name = "Daniel Roy Greenfeld", email = "daniel@feldroy.com" },
 ]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Framework :: Pydantic",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
 ]
-license = {text = "MIT"}
+license = { file = "LICENSE" }
 dependencies = [
-  "typer",
-  "rich",
+    "air>=0.49.0",
+    "asyncpg>=0.30.0",
 ]
-requires-python = ">= 3.12"
+requires-python = ">=3.13"
 
 [dependency-groups]
 dev = [
@@ -32,14 +39,15 @@ dev = [
     { include-group = "typecheck" },
 ]
 lint = [
-    "ruff",
+    "ruff>=0.15.0",
 ]
 test = [
-    "coverage",
-    "pytest",
+    "coverage[toml]>=7.13.4",
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
 ]
 typecheck = [
-    "ty",
+    "ty>=0.0.19",
 ]
 docs = [
     "zensical",
@@ -51,9 +59,7 @@ bugs = "https://github.com/feldroy/AirPostgres/issues"
 changelog = "https://github.com/feldroy/AirPostgres/releases"
 documentation = "https://feldroy.github.io/AirPostgres/"
 homepage = "https://github.com/feldroy/AirPostgres"
-
-[project.scripts]
-airpostgres = "airpostgres.cli:app"
+repository = "https://github.com/feldroy/AirPostgres"
 
 [tool.ty]
 # All rules are enabled as "error" by default; no need to specify unless overriding.
@@ -71,23 +77,21 @@ select = [
     "I",   # isort
     "B",   # flake8-bugbear
     "UP",  # pyupgrade
-]
-
-[tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = [
-    "typer.Argument",
-    "typer.Option",
+    "PLC", # Pylint conventions
+    "PLE", # Pylint errors
+    "PLW", # Pylint warnings
+    "RUF", # Ruff-specific rules
 ]
 
 [tool.coverage.run]
 branch = true
 parallel = true
-source = ["src/", "tests/"]
+source = ["airpostgres"]
 
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
-fail_under = 50
+fail_under = 90
 exclude_also = [
     "if TYPE_CHECKING:",
     "if typing.TYPE_CHECKING:",
@@ -100,6 +104,7 @@ exclude_also = [
 ]
 
 [tool.pytest.ini_options]
+asyncio_mode = "auto"
 testpaths = ["tests"]
 
 [tool.hatch.build.targets.wheel]
@@ -108,3 +113,6 @@ packages = ["src/airpostgres"]
 [tool.uv]
 package = true
 default-groups = ["dev"]
+
+[tool.uv.sources]
+air = { path = "../air", editable = true }
