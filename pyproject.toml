@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "AirPostgres"
-version = "0.1.0"
+version = "0.2.0"
 description = "PostgreSQL persistence backend for AirModel"
 readme = "README.md"
 authors = [
@@ -115,4 +115,4 @@ package = true
 default-groups = ["dev"]
 
 [tool.uv.sources]
-air = { path = "../air", editable = true }
+air = { git = "https://github.com/feldroy/air.git", rev = "86f023bc9f6ec5f60b74422abf8e63bc4cf4e7d8" }
