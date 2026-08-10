@@ -1,6 +1,11 @@
 # Unreleased
 
-Record user-visible changes here before the next release.
+AirPostgres 0.2.0 replaces the original package scaffold with a complete
+asyncpg-backed persistence backend for Air 0.49 and later.
+
+```bash
+uv add "AirPostgres>=0.2.0"
+```
 
 ## Added
 
@@ -16,3 +21,11 @@ Record user-visible changes here before the next release.
 
 - Replaced the generated command-line placeholder with the Air model backend.
 - Raised the minimum supported Python version to 3.13.
+
+## Upgrade notes
+
+- AirPostgres requires Air 0.49 or later. Applications migrating from Air's
+  former built-in PostgreSQL integration should create an `AirPostgres`
+  instance explicitly and attach its lifespan to the application.
+- Version 0.1.0 contained only the generated project scaffold. Version 0.2.0 is
+  the first release that provides the backend described by the package name.
